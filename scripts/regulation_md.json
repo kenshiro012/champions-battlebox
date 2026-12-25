@@ -1,0 +1,1975 @@
+{
+  "regulation": "M-D",
+  "description": "Allowlist of legal Pokémon Champions base species & Mega Evolutions.",
+  "base_species_ids": [
+    "venusaur",
+    "charizard",
+    "blastoise",
+    "beedrill",
+    "pidgeot",
+    "arbok",
+    "pikachu",
+    "raichu",
+    "raichu_alola",
+    "clefable",
+    "ninetales",
+    "ninetales_alola",
+    "wigglytuff",
+    "vileplume",
+    "persian",
+    "persian_alola",
+    "arcanine",
+    "arcanine_hisui",
+    "alakazam",
+    "machamp",
+    "victreebel",
+    "slowbro",
+    "slowbro_galar",
+    "farfetchd",
+    "gengar",
+    "kangaskhan",
+    "starmie",
+    "mr_mime",
+    "pinsir",
+    "tauros",
+    "tauros_paldea_combat",
+    "tauros_paldea_blaze",
+    "tauros_paldea_aqua",
+    "gyarados",
+    "ditto",
+    "vaporeon",
+    "jolteon",
+    "flareon",
+    "aerodactyl",
+    "snorlax",
+    "dragonite",
+    "meganium",
+    "typhlosion",
+    "typhlosion_hisui",
+    "feraligatr",
+    "ariados",
+    "ampharos",
+    "azumarill",
+    "politoed",
+    "espeon",
+    "umbreon",
+    "slowking",
+    "slowking_galar",
+    "forretress",
+    "steelix",
+    "qwilfish",
+    "scizor",
+    "heracross",
+    "skarmory",
+    "houndoom",
+    "tyranitar",
+    "sceptile",
+    "blaziken",
+    "swampert",
+    "pelipper",
+    "gardevoir",
+    "sableye",
+    "mawile",
+    "aggron",
+    "medicham",
+    "manectric",
+    "swalot",
+    "sharpedo",
+    "camerupt",
+    "torkoal",
+    "grumpig",
+    "flygon",
+    "altaria",
+    "zangoose",
+    "seviper",
+    "milotic",
+    "castform",
+    "kecleon",
+    "banette",
+    "chimecho",
+    "absol",
+    "glalie",
+    "salamence",
+    "metagross",
+    "regirock",
+    "regice",
+    "registeel",
+    "latias",
+    "latios",
+    "torterra",
+    "infernape",
+    "empoleon",
+    "staraptor",
+    "luxray",
+    "roserade",
+    "rampardos",
+    "bastiodon",
+    "lopunny",
+    "spiritomb",
+    "garchomp",
+    "lucario",
+    "hippowdon",
+    "toxicroak",
+    "abomasnow",
+    "weavile",
+    "rhyperior",
+    "leafeon",
+    "glaceon",
+    "gliscor",
+    "mamoswine",
+    "porygon_z",
+    "gallade",
+    "froslass",
+    "rotom",
+    "rotom_heat",
+    "rotom_wash",
+    "rotom_frost",
+    "rotom_fan",
+    "rotom_mow",
+    "heatran",
+    "regigigas",
+    "serperior",
+    "emboar",
+    "samurott",
+    "samurott_hisui",
+    "watchog",
+    "liepard",
+    "simisage",
+    "simisear",
+    "simipour",
+    "musharna",
+    "excadrill",
+    "audino",
+    "conkeldurr",
+    "scolipede",
+    "whimsicott",
+    "krookodile",
+    "scrafty",
+    "cofagrigus",
+    "garbodor",
+    "zoroark",
+    "zoroark_hisui",
+    "reuniclus",
+    "vanilluxe",
+    "emolga",
+    "eelektross",
+    "chandelure",
+    "beartic",
+    "cryogonal",
+    "stunfisk",
+    "stunfisk_galar",
+    "golurk",
+    "hydreigon",
+    "volcarona",
+    "cobalion",
+    "terrakion",
+    "virizion",
+    "chesnaught",
+    "delphox",
+    "greninja",
+    "diggersby",
+    "talonflame",
+    "vivillon",
+    "pyroar",
+    "floette_eternal",
+    "florges",
+    "gogoat",
+    "pangoro",
+    "furfrou",
+    "meowstic",
+    "aegislash_shield",
+    "aegislash_blade",
+    "aromatisse",
+    "slurpuff",
+    "malamar",
+    "barbaracle",
+    "dragalge",
+    "clawitzer",
+    "heliolisk",
+    "tyrantrum",
+    "aurorus",
+    "sylveon",
+    "hawlucha",
+    "dedenne",
+    "goodra",
+    "goodra_hisui",
+    "klefki",
+    "trevenant",
+    "gourgeist",
+    "gourgeist_super",
+    "avalugg",
+    "avalugg_hisui",
+    "noivern",
+    "decidueye",
+    "decidueye_hisui",
+    "incineroar",
+    "primarina",
+    "toucannon",
+    "crabominable",
+    "lycanroc_midday",
+    "lycanroc_midnight",
+    "lycanroc_dusk",
+    "toxapex",
+    "mudsdale",
+    "araquanid",
+    "salazzle",
+    "tsareena",
+    "oranguru",
+    "passimian",
+    "golisopod",
+    "mimikyu",
+    "drampa",
+    "kommo_o",
+    "rillaboom",
+    "cinderace",
+    "inteleon",
+    "corviknight",
+    "thievul",
+    "flapple",
+    "appletun",
+    "sandaconda",
+    "toxtricity",
+    "grapploct",
+    "polteageist",
+    "hatterene",
+    "grimmsnarl",
+    "perrserker",
+    "sirfetchd",
+    "mr_rime",
+    "runerigus",
+    "alcremie",
+    "falinks",
+    "pincurchin",
+    "indeedee_m",
+    "indeedee_f",
+    "morpeko",
+    "dragapult",
+    "regieleki",
+    "regidrago",
+    "wyrdeer",
+    "kleavor",
+    "basculegion_m",
+    "basculegion_f",
+    "sneasler",
+    "overqwil",
+    "meowscarada",
+    "skeledirge",
+    "quaquaval",
+    "pawmot",
+    "maushold",
+    "arboliva",
+    "squawkabilly",
+    "garganacl",
+    "armarouge",
+    "ceruledge",
+    "bellibolt",
+    "mabosstiff",
+    "grafaiai",
+    "scovillain",
+    "espathra",
+    "tinkaton",
+    "palafin_zero",
+    "palafin_hero",
+    "orthworm",
+    "glimmora",
+    "houndstone",
+    "flamigo",
+    "dondozo",
+    "tatsugiri",
+    "annihilape",
+    "farigiraf",
+    "kingambit",
+    "baxcalibur",
+    "gholdengo",
+    "sinistcha",
+    "archaludon",
+    "hydrapple"
+  ],
+  "megas": {
+    "mega_venusaur": {
+      "baseSpecies": "venusaur",
+      "ja": "メガフシギバナ",
+      "en": "Mega Venusaur",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 100,
+        "def": 123,
+        "spa": 122,
+        "spd": 120,
+        "spe": 80
+      },
+      "ability": "thick_fat"
+    },
+    "mega_charizard_x": {
+      "baseSpecies": "charizard",
+      "ja": "メガリザードンX",
+      "en": "Mega Charizard X",
+      "shortJa": "メガX",
+      "shortEn": "Mega X",
+      "types": [
+        "fire",
+        "dragon"
+      ],
+      "base": {
+        "hp": 78,
+        "atk": 130,
+        "def": 111,
+        "spa": 130,
+        "spd": 85,
+        "spe": 100
+      },
+      "ability": "tough_claws"
+    },
+    "mega_charizard_y": {
+      "baseSpecies": "charizard",
+      "ja": "メガリザードンY",
+      "en": "Mega Charizard Y",
+      "shortJa": "メガY",
+      "shortEn": "Mega Y",
+      "types": [
+        "fire",
+        "flying"
+      ],
+      "base": {
+        "hp": 78,
+        "atk": 104,
+        "def": 78,
+        "spa": 159,
+        "spd": 115,
+        "spe": 100
+      },
+      "ability": "drought"
+    },
+    "mega_blastoise": {
+      "baseSpecies": "blastoise",
+      "ja": "メガカメックス",
+      "en": "Mega Blastoise",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water"
+      ],
+      "base": {
+        "hp": 79,
+        "atk": 103,
+        "def": 120,
+        "spa": 135,
+        "spd": 115,
+        "spe": 78
+      },
+      "ability": "mega_launcher"
+    },
+    "mega_beedrill": {
+      "baseSpecies": "beedrill",
+      "ja": "メガスピアー",
+      "en": "Mega Beedrill",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 150,
+        "def": 40,
+        "spa": 15,
+        "spd": 80,
+        "spe": 145
+      },
+      "ability": "adaptability"
+    },
+    "mega_pidgeot": {
+      "baseSpecies": "pidgeot",
+      "ja": "メガピジョット",
+      "en": "Mega Pidgeot",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "base": {
+        "hp": 83,
+        "atk": 80,
+        "def": 80,
+        "spa": 135,
+        "spd": 80,
+        "spe": 121
+      },
+      "ability": "no_guard"
+    },
+    "mega_raichu_x": {
+      "baseSpecies": "raichu",
+      "ja": "メガライチュウX",
+      "en": "Mega Raichu X",
+      "shortJa": "メガX",
+      "shortEn": "Mega X",
+      "types": [
+        "electric"
+      ],
+      "base": {
+        "hp": 60,
+        "atk": 135,
+        "def": 95,
+        "spa": 90,
+        "spd": 95,
+        "spe": 110
+      },
+      "ability": "electric_surge"
+    },
+    "mega_raichu_y": {
+      "baseSpecies": "raichu",
+      "ja": "メガライチュウY",
+      "en": "Mega Raichu Y",
+      "shortJa": "メガY",
+      "shortEn": "Mega Y",
+      "types": [
+        "electric"
+      ],
+      "base": {
+        "hp": 60,
+        "atk": 100,
+        "def": 55,
+        "spa": 160,
+        "spd": 80,
+        "spe": 130
+      },
+      "ability": "no_guard"
+    },
+    "mega_clefable": {
+      "baseSpecies": "clefable",
+      "ja": "メガピクシー",
+      "en": "Mega Clefable",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fairy",
+        "flying"
+      ],
+      "base": {
+        "hp": 95,
+        "atk": 80,
+        "def": 93,
+        "spa": 135,
+        "spd": 110,
+        "spe": 70
+      },
+      "ability": "magic_bounce"
+    },
+    "mega_alakazam": {
+      "baseSpecies": "alakazam",
+      "ja": "メガフーディン",
+      "en": "Mega Alakazam",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "psychic"
+      ],
+      "base": {
+        "hp": 55,
+        "atk": 50,
+        "def": 65,
+        "spa": 175,
+        "spd": 105,
+        "spe": 150
+      },
+      "ability": "trace"
+    },
+    "mega_victreebel": {
+      "baseSpecies": "victreebel",
+      "ja": "メガウツボット",
+      "en": "Mega Victreebel",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 125,
+        "def": 85,
+        "spa": 135,
+        "spd": 95,
+        "spe": 70
+      },
+      "ability": "innards_out"
+    },
+    "mega_slowbro": {
+      "baseSpecies": "slowbro",
+      "ja": "メガヤドラン",
+      "en": "Mega Slowbro",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "base": {
+        "hp": 95,
+        "atk": 75,
+        "def": 180,
+        "spa": 130,
+        "spd": 80,
+        "spe": 30
+      },
+      "ability": "shell_armor"
+    },
+    "mega_gengar": {
+      "baseSpecies": "gengar",
+      "ja": "メガゲンガー",
+      "en": "Mega Gengar",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "base": {
+        "hp": 60,
+        "atk": 65,
+        "def": 80,
+        "spa": 170,
+        "spd": 95,
+        "spe": 130
+      },
+      "ability": "shadow_tag"
+    },
+    "mega_kangaskhan": {
+      "baseSpecies": "kangaskhan",
+      "ja": "メガガルーラ",
+      "en": "Mega Kangaskhan",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "normal"
+      ],
+      "base": {
+        "hp": 105,
+        "atk": 125,
+        "def": 100,
+        "spa": 60,
+        "spd": 100,
+        "spe": 100
+      },
+      "ability": "parental_bond"
+    },
+    "mega_starmie": {
+      "baseSpecies": "starmie",
+      "ja": "メガスターミー",
+      "en": "Mega Starmie",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "base": {
+        "hp": 60,
+        "atk": 100,
+        "def": 105,
+        "spa": 130,
+        "spd": 105,
+        "spe": 120
+      },
+      "ability": "huge_power"
+    },
+    "mega_pinsir": {
+      "baseSpecies": "pinsir",
+      "ja": "メガカイロス",
+      "en": "Mega Pinsir",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 155,
+        "def": 120,
+        "spa": 65,
+        "spd": 90,
+        "spe": 105
+      },
+      "ability": "aerilate"
+    },
+    "mega_gyarados": {
+      "baseSpecies": "gyarados",
+      "ja": "メガギャラドス",
+      "en": "Mega Gyarados",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "base": {
+        "hp": 95,
+        "atk": 155,
+        "def": 109,
+        "spa": 70,
+        "spd": 130,
+        "spe": 81
+      },
+      "ability": "mold_breaker"
+    },
+    "mega_aerodactyl": {
+      "baseSpecies": "aerodactyl",
+      "ja": "メガプテラ",
+      "en": "Mega Aerodactyl",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "rock",
+        "flying"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 135,
+        "def": 85,
+        "spa": 70,
+        "spd": 95,
+        "spe": 150
+      },
+      "ability": "tough_claws"
+    },
+    "mega_dragonite": {
+      "baseSpecies": "dragonite",
+      "ja": "メガカイリュー",
+      "en": "Mega Dragonite",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "base": {
+        "hp": 91,
+        "atk": 124,
+        "def": 115,
+        "spa": 145,
+        "spd": 125,
+        "spe": 100
+      },
+      "ability": "multiscale"
+    },
+    "mega_meganium": {
+      "baseSpecies": "meganium",
+      "ja": "メガメガニウム",
+      "en": "Mega Meganium",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "grass",
+        "fairy"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 92,
+        "def": 115,
+        "spa": 143,
+        "spd": 115,
+        "spe": 80
+      },
+      "ability": "mega_sol"
+    },
+    "mega_feraligatr": {
+      "baseSpecies": "feraligatr",
+      "ja": "メガオーダイル",
+      "en": "Mega Feraligatr",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water",
+        "dragon"
+      ],
+      "base": {
+        "hp": 85,
+        "atk": 160,
+        "def": 125,
+        "spa": 89,
+        "spd": 93,
+        "spe": 78
+      },
+      "ability": "dragonize"
+    },
+    "mega_ampharos": {
+      "baseSpecies": "ampharos",
+      "ja": "メガデンリュウ",
+      "en": "Mega Ampharos",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "electric",
+        "dragon"
+      ],
+      "base": {
+        "hp": 90,
+        "atk": 95,
+        "def": 105,
+        "spa": 165,
+        "spd": 110,
+        "spe": 45
+      },
+      "ability": "mold_breaker"
+    },
+    "mega_steelix": {
+      "baseSpecies": "steelix",
+      "ja": "メガハガネール",
+      "en": "Mega Steelix",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "steel",
+        "ground"
+      ],
+      "base": {
+        "hp": 75,
+        "atk": 125,
+        "def": 230,
+        "spa": 55,
+        "spd": 95,
+        "spe": 30
+      },
+      "ability": "sand_force"
+    },
+    "mega_scizor": {
+      "baseSpecies": "scizor",
+      "ja": "メガハッサム",
+      "en": "Mega Scizor",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 150,
+        "def": 140,
+        "spa": 65,
+        "spd": 100,
+        "spe": 75
+      },
+      "ability": "technician"
+    },
+    "mega_heracross": {
+      "baseSpecies": "heracross",
+      "ja": "メガヘラクロス",
+      "en": "Mega Heracross",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "bug",
+        "fighting"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 185,
+        "def": 115,
+        "spa": 40,
+        "spd": 105,
+        "spe": 75
+      },
+      "ability": "skill_link"
+    },
+    "mega_skarmory": {
+      "baseSpecies": "skarmory",
+      "ja": "メガエアームド",
+      "en": "Mega Skarmory",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "steel",
+        "flying"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 140,
+        "def": 110,
+        "spa": 40,
+        "spd": 100,
+        "spe": 110
+      },
+      "ability": "stalwart"
+    },
+    "mega_houndoom": {
+      "baseSpecies": "houndoom",
+      "ja": "メガヘルガー",
+      "en": "Mega Houndoom",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dark",
+        "fire"
+      ],
+      "base": {
+        "hp": 75,
+        "atk": 90,
+        "def": 90,
+        "spa": 140,
+        "spd": 90,
+        "spe": 115
+      },
+      "ability": "solar_power"
+    },
+    "mega_tyranitar": {
+      "baseSpecies": "tyranitar",
+      "ja": "メガバンギラス",
+      "en": "Mega Tyranitar",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "rock",
+        "dark"
+      ],
+      "base": {
+        "hp": 100,
+        "atk": 164,
+        "def": 150,
+        "spa": 95,
+        "spd": 120,
+        "spe": 71
+      },
+      "ability": "sand_stream"
+    },
+    "mega_sceptile": {
+      "baseSpecies": "sceptile",
+      "ja": "メガジュカイン",
+      "en": "Mega Sceptile",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "grass",
+        "dragon"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 110,
+        "def": 75,
+        "spa": 145,
+        "spd": 85,
+        "spe": 145
+      },
+      "ability": "lightning_rod"
+    },
+    "mega_blaziken": {
+      "baseSpecies": "blaziken",
+      "ja": "メガバシャーモ",
+      "en": "Mega Blaziken",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fire",
+        "fighting"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 160,
+        "def": 80,
+        "spa": 130,
+        "spd": 80,
+        "spe": 100
+      },
+      "ability": "speed_boost"
+    },
+    "mega_swampert": {
+      "baseSpecies": "swampert",
+      "ja": "メガラグラージ",
+      "en": "Mega Swampert",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water",
+        "ground"
+      ],
+      "base": {
+        "hp": 100,
+        "atk": 150,
+        "def": 110,
+        "spa": 95,
+        "spd": 110,
+        "spe": 70
+      },
+      "ability": "swift_swim"
+    },
+    "mega_gardevoir": {
+      "baseSpecies": "gardevoir",
+      "ja": "メガサーナイト",
+      "en": "Mega Gardevoir",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "base": {
+        "hp": 68,
+        "atk": 85,
+        "def": 65,
+        "spa": 165,
+        "spd": 135,
+        "spe": 100
+      },
+      "ability": "pixilate"
+    },
+    "mega_sableye": {
+      "baseSpecies": "sableye",
+      "ja": "メガヤミラミ",
+      "en": "Mega Sableye",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dark",
+        "ghost"
+      ],
+      "base": {
+        "hp": 50,
+        "atk": 85,
+        "def": 125,
+        "spa": 85,
+        "spd": 115,
+        "spe": 20
+      },
+      "ability": "magic_bounce"
+    },
+    "mega_mawile": {
+      "baseSpecies": "mawile",
+      "ja": "メガクチート",
+      "en": "Mega Mawile",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "steel",
+        "fairy"
+      ],
+      "base": {
+        "hp": 50,
+        "atk": 105,
+        "def": 125,
+        "spa": 55,
+        "spd": 95,
+        "spe": 50
+      },
+      "ability": "huge_power"
+    },
+    "mega_aggron": {
+      "baseSpecies": "aggron",
+      "ja": "メガボスゴドラ",
+      "en": "Mega Aggron",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "steel"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 140,
+        "def": 230,
+        "spa": 60,
+        "spd": 80,
+        "spe": 50
+      },
+      "ability": "filter"
+    },
+    "mega_medicham": {
+      "baseSpecies": "medicham",
+      "ja": "メガチャーレム",
+      "en": "Mega Medicham",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fighting",
+        "psychic"
+      ],
+      "base": {
+        "hp": 60,
+        "atk": 100,
+        "def": 85,
+        "spa": 80,
+        "spd": 85,
+        "spe": 100
+      },
+      "ability": "pure_power"
+    },
+    "mega_manectric": {
+      "baseSpecies": "manectric",
+      "ja": "メガライボルト",
+      "en": "Mega Manectric",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "electric"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 75,
+        "def": 80,
+        "spa": 135,
+        "spd": 80,
+        "spe": 135
+      },
+      "ability": "intimidate"
+    },
+    "mega_sharpedo": {
+      "baseSpecies": "sharpedo",
+      "ja": "メガサメハダー",
+      "en": "Mega Sharpedo",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 140,
+        "def": 70,
+        "spa": 110,
+        "spd": 65,
+        "spe": 105
+      },
+      "ability": "strong_jaw"
+    },
+    "mega_camerupt": {
+      "baseSpecies": "camerupt",
+      "ja": "メガバクーダ",
+      "en": "Mega Camerupt",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fire",
+        "ground"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 120,
+        "def": 100,
+        "spa": 145,
+        "spd": 105,
+        "spe": 20
+      },
+      "ability": "sheer_force"
+    },
+    "mega_altaria": {
+      "baseSpecies": "altaria",
+      "ja": "メガチルタリス",
+      "en": "Mega Altaria",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "fairy"
+      ],
+      "base": {
+        "hp": 75,
+        "atk": 110,
+        "def": 110,
+        "spa": 110,
+        "spd": 105,
+        "spe": 80
+      },
+      "ability": "pixilate"
+    },
+    "mega_banette": {
+      "baseSpecies": "banette",
+      "ja": "メガジュペッタ",
+      "en": "Mega Banette",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "ghost"
+      ],
+      "base": {
+        "hp": 64,
+        "atk": 165,
+        "def": 75,
+        "spa": 93,
+        "spd": 83,
+        "spe": 75
+      },
+      "ability": "prankster"
+    },
+    "mega_chimecho": {
+      "baseSpecies": "chimecho",
+      "ja": "メガチリーン",
+      "en": "Mega Chimecho",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "psychic",
+        "steel"
+      ],
+      "base": {
+        "hp": 75,
+        "atk": 50,
+        "def": 110,
+        "spa": 135,
+        "spd": 120,
+        "spe": 65
+      },
+      "ability": "levitate"
+    },
+    "mega_absol": {
+      "baseSpecies": "absol",
+      "ja": "メガアブソル",
+      "en": "Mega Absol",
+      "shortJa": "メガ",
+      "shortEn": "Mega",
+      "types": [
+        "dark"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 150,
+        "def": 60,
+        "spa": 115,
+        "spd": 60,
+        "spe": 115
+      },
+      "ability": "magic_bounce"
+    },
+    "mega_absol_z": {
+      "baseSpecies": "absol",
+      "ja": "メガアブソルZ",
+      "en": "Mega Absol Z",
+      "shortJa": "メガZ",
+      "shortEn": "Mega Z",
+      "types": [
+        "dark",
+        "ghost"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 154,
+        "def": 60,
+        "spa": 75,
+        "spd": 60,
+        "spe": 151
+      },
+      "ability": "sharpness"
+    },
+    "mega_glalie": {
+      "baseSpecies": "glalie",
+      "ja": "メガオニゴーリ",
+      "en": "Mega Glalie",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "ice"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 120,
+        "def": 80,
+        "spa": 120,
+        "spd": 80,
+        "spe": 100
+      },
+      "ability": "refrigerate"
+    },
+    "mega_salamence": {
+      "baseSpecies": "salamence",
+      "ja": "メガボーマンダ",
+      "en": "Mega Salamence",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "base": {
+        "hp": 95,
+        "atk": 145,
+        "def": 130,
+        "spa": 120,
+        "spd": 90,
+        "spe": 120
+      },
+      "ability": "aerilate"
+    },
+    "mega_metagross": {
+      "baseSpecies": "metagross",
+      "ja": "メガメタグロス",
+      "en": "Mega Metagross",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "steel",
+        "psychic"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 145,
+        "def": 150,
+        "spa": 105,
+        "spd": 110,
+        "spe": 110
+      },
+      "ability": "tough_claws"
+    },
+    "mega_latias": {
+      "baseSpecies": "latias",
+      "ja": "メガラティアス",
+      "en": "Mega Latias",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 100,
+        "def": 120,
+        "spa": 140,
+        "spd": 150,
+        "spe": 110
+      },
+      "ability": "levitate"
+    },
+    "mega_latios": {
+      "baseSpecies": "latios",
+      "ja": "メガラティオス",
+      "en": "Mega Latios",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "base": {
+        "hp": 80,
+        "atk": 130,
+        "def": 100,
+        "spa": 160,
+        "spd": 120,
+        "spe": 110
+      },
+      "ability": "levitate"
+    },
+    "mega_staraptor": {
+      "baseSpecies": "staraptor",
+      "ja": "メガムクホーク",
+      "en": "Mega Staraptor",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fighting",
+        "flying"
+      ],
+      "base": {
+        "hp": 85,
+        "atk": 140,
+        "def": 100,
+        "spa": 60,
+        "spd": 90,
+        "spe": 110
+      },
+      "ability": "contrary"
+    },
+    "mega_lopunny": {
+      "baseSpecies": "lopunny",
+      "ja": "メガミミロップ",
+      "en": "Mega Lopunny",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "normal",
+        "fighting"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 136,
+        "def": 94,
+        "spa": 54,
+        "spd": 96,
+        "spe": 135
+      },
+      "ability": "scrappy"
+    },
+    "mega_garchomp": {
+      "baseSpecies": "garchomp",
+      "ja": "メガガブリアス",
+      "en": "Mega Garchomp",
+      "shortJa": "メガ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "ground"
+      ],
+      "base": {
+        "hp": 108,
+        "atk": 170,
+        "def": 115,
+        "spa": 120,
+        "spd": 95,
+        "spe": 92
+      },
+      "ability": "sand_force"
+    },
+    "mega_garchomp_z": {
+      "baseSpecies": "garchomp",
+      "ja": "メガガブリアスZ",
+      "en": "Mega Garchomp Z",
+      "shortJa": "メガZ",
+      "shortEn": "Mega Z",
+      "types": [
+        "dragon"
+      ],
+      "base": {
+        "hp": 108,
+        "atk": 130,
+        "def": 85,
+        "spa": 141,
+        "spd": 85,
+        "spe": 151
+      },
+      "ability": "levitate"
+    },
+    "mega_lucario": {
+      "baseSpecies": "lucario",
+      "ja": "メガルカリオ",
+      "en": "Mega Lucario",
+      "shortJa": "メガ",
+      "shortEn": "Mega",
+      "types": [
+        "fighting",
+        "steel"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 145,
+        "def": 88,
+        "spa": 140,
+        "spd": 70,
+        "spe": 112
+      },
+      "ability": "adaptability"
+    },
+    "mega_lucario_z": {
+      "baseSpecies": "lucario",
+      "ja": "メガルカリオZ",
+      "en": "Mega Lucario Z",
+      "shortJa": "メガZ",
+      "shortEn": "Mega Z",
+      "types": [
+        "fighting",
+        "steel"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 100,
+        "def": 70,
+        "spa": 164,
+        "spd": 70,
+        "spe": 151
+      },
+      "ability": "aura_guard"
+    },
+    "mega_abomasnow": {
+      "baseSpecies": "abomasnow",
+      "ja": "メガユキノオー",
+      "en": "Mega Abomasnow",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "grass",
+        "ice"
+      ],
+      "base": {
+        "hp": 90,
+        "atk": 132,
+        "def": 105,
+        "spa": 132,
+        "spd": 105,
+        "spe": 30
+      },
+      "ability": "snow_warning"
+    },
+    "mega_gallade": {
+      "baseSpecies": "gallade",
+      "ja": "メガエルレイド",
+      "en": "Mega Gallade",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "psychic",
+        "fighting"
+      ],
+      "base": {
+        "hp": 68,
+        "atk": 165,
+        "def": 95,
+        "spa": 65,
+        "spd": 115,
+        "spe": 110
+      },
+      "ability": "inner_focus"
+    },
+    "mega_froslass": {
+      "baseSpecies": "froslass",
+      "ja": "メガユキメノコ",
+      "en": "Mega Froslass",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "ice",
+        "ghost"
+      ],
+      "base": {
+        "hp": 70,
+        "atk": 80,
+        "def": 70,
+        "spa": 140,
+        "spd": 100,
+        "spe": 120
+      },
+      "ability": "snow_warning"
+    },
+    "mega_heatran": {
+      "baseSpecies": "heatran",
+      "ja": "メガヒードラン",
+      "en": "Mega Heatran",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fire",
+        "steel"
+      ],
+      "base": {
+        "hp": 91,
+        "atk": 120,
+        "def": 106,
+        "spa": 175,
+        "spd": 141,
+        "spe": 67
+      },
+      "ability": "water_compaction"
+    },
+    "mega_emboar": {
+      "baseSpecies": "emboar",
+      "ja": "メガエンブオー",
+      "en": "Mega Emboar",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fire",
+        "fighting"
+      ],
+      "base": {
+        "hp": 110,
+        "atk": 148,
+        "def": 75,
+        "spa": 110,
+        "spd": 110,
+        "spe": 75
+      },
+      "ability": "mold_breaker"
+    },
+    "mega_excadrill": {
+      "baseSpecies": "excadrill",
+      "ja": "メガドリュウズ",
+      "en": "Mega Excadrill",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "ground",
+        "steel"
+      ],
+      "base": {
+        "hp": 110,
+        "atk": 165,
+        "def": 100,
+        "spa": 65,
+        "spd": 65,
+        "spe": 103
+      },
+      "ability": "piercing_drill"
+    },
+    "mega_audino": {
+      "baseSpecies": "audino",
+      "ja": "メガタブンネ",
+      "en": "Mega Audino",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "normal",
+        "fairy"
+      ],
+      "base": {
+        "hp": 103,
+        "atk": 60,
+        "def": 126,
+        "spa": 80,
+        "spd": 126,
+        "spe": 50
+      },
+      "ability": "healer"
+    },
+    "mega_scolipede": {
+      "baseSpecies": "scolipede",
+      "ja": "メガペンドラー",
+      "en": "Mega Scolipede",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "base": {
+        "hp": 60,
+        "atk": 140,
+        "def": 149,
+        "spa": 75,
+        "spd": 99,
+        "spe": 62
+      },
+      "ability": "shell_armor"
+    },
+    "mega_scrafty": {
+      "baseSpecies": "scrafty",
+      "ja": "メガズルズキン",
+      "en": "Mega Scrafty",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dark",
+        "fighting"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 130,
+        "def": 135,
+        "spa": 55,
+        "spd": 135,
+        "spe": 68
+      },
+      "ability": "intimidate"
+    },
+    "mega_eelektross": {
+      "baseSpecies": "eelektross",
+      "ja": "メガシビルドン",
+      "en": "Mega Eelektross",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "electric"
+      ],
+      "base": {
+        "hp": 85,
+        "atk": 145,
+        "def": 80,
+        "spa": 135,
+        "spd": 90,
+        "spe": 80
+      },
+      "ability": "eelevate"
+    },
+    "mega_chandelure": {
+      "baseSpecies": "chandelure",
+      "ja": "メガシャンデラ",
+      "en": "Mega Chandelure",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "ghost",
+        "fire"
+      ],
+      "base": {
+        "hp": 60,
+        "atk": 75,
+        "def": 110,
+        "spa": 175,
+        "spd": 110,
+        "spe": 90
+      },
+      "ability": "infiltrator"
+    },
+    "mega_golurk": {
+      "baseSpecies": "golurk",
+      "ja": "メガゴルーグ",
+      "en": "Mega Golurk",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "ground",
+        "ghost"
+      ],
+      "base": {
+        "hp": 89,
+        "atk": 159,
+        "def": 105,
+        "spa": 70,
+        "spd": 105,
+        "spe": 55
+      },
+      "ability": "unseen_fist"
+    },
+    "mega_chesnaught": {
+      "baseSpecies": "chesnaught",
+      "ja": "メガブリガロン",
+      "en": "Mega Chesnaught",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "grass",
+        "fighting"
+      ],
+      "base": {
+        "hp": 88,
+        "atk": 137,
+        "def": 172,
+        "spa": 74,
+        "spd": 115,
+        "spe": 44
+      },
+      "ability": "bulletproof"
+    },
+    "mega_delphox": {
+      "baseSpecies": "delphox",
+      "ja": "メガマフォクシー",
+      "en": "Mega Delphox",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fire",
+        "psychic"
+      ],
+      "base": {
+        "hp": 75,
+        "atk": 69,
+        "def": 72,
+        "spa": 159,
+        "spd": 125,
+        "spe": 134
+      },
+      "ability": "levitate"
+    },
+    "mega_greninja": {
+      "baseSpecies": "greninja",
+      "ja": "メガゲッコウガ",
+      "en": "Mega Greninja",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "base": {
+        "hp": 72,
+        "atk": 125,
+        "def": 77,
+        "spa": 133,
+        "spd": 81,
+        "spe": 142
+      },
+      "ability": "protean"
+    },
+    "mega_pyroar": {
+      "baseSpecies": "pyroar",
+      "ja": "メガカエンジシ",
+      "en": "Mega Pyroar",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fire",
+        "normal"
+      ],
+      "base": {
+        "hp": 86,
+        "atk": 88,
+        "def": 92,
+        "spa": 129,
+        "spd": 86,
+        "spe": 126
+      },
+      "ability": "fire_mane"
+    },
+    "mega_floette": {
+      "baseSpecies": "floette_eternal",
+      "ja": "メガフラエッテ",
+      "en": "Mega Floette",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fairy"
+      ],
+      "base": {
+        "hp": 74,
+        "atk": 85,
+        "def": 87,
+        "spa": 155,
+        "spd": 148,
+        "spe": 102
+      },
+      "ability": "fairy_aura"
+    },
+    "mega_meowstic": {
+      "baseSpecies": "meowstic",
+      "ja": "メガニャオニクス",
+      "en": "Mega Meowstic",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "psychic"
+      ],
+      "base": {
+        "hp": 74,
+        "atk": 48,
+        "def": 76,
+        "spa": 143,
+        "spd": 101,
+        "spe": 124
+      },
+      "ability": "trace"
+    },
+    "mega_malamar": {
+      "baseSpecies": "malamar",
+      "ja": "メガカラマネロ",
+      "en": "Mega Malamar",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dark",
+        "psychic"
+      ],
+      "base": {
+        "hp": 86,
+        "atk": 102,
+        "def": 88,
+        "spa": 98,
+        "spd": 120,
+        "spe": 88
+      },
+      "ability": "contrary"
+    },
+    "mega_barbaracle": {
+      "baseSpecies": "barbaracle",
+      "ja": "メガガメノデス",
+      "en": "Mega Barbaracle",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "rock",
+        "fighting"
+      ],
+      "base": {
+        "hp": 72,
+        "atk": 140,
+        "def": 130,
+        "spa": 64,
+        "spd": 106,
+        "spe": 88
+      },
+      "ability": "tough_claws"
+    },
+    "mega_dragalge": {
+      "baseSpecies": "dragalge",
+      "ja": "メガドラミドロ",
+      "en": "Mega Dragalge",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "poison",
+        "dragon"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 85,
+        "def": 105,
+        "spa": 132,
+        "spd": 163,
+        "spe": 44
+      },
+      "ability": "regenerator"
+    },
+    "mega_hawlucha": {
+      "baseSpecies": "hawlucha",
+      "ja": "メガルチャブル",
+      "en": "Mega Hawlucha",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fighting",
+        "flying"
+      ],
+      "base": {
+        "hp": 78,
+        "atk": 137,
+        "def": 100,
+        "spa": 74,
+        "spd": 93,
+        "spe": 118
+      },
+      "ability": "no_guard"
+    },
+    "mega_crabominable": {
+      "baseSpecies": "crabominable",
+      "ja": "メガケケンカニ",
+      "en": "Mega Crabominable",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fighting",
+        "ice"
+      ],
+      "base": {
+        "hp": 97,
+        "atk": 157,
+        "def": 122,
+        "spa": 62,
+        "spd": 107,
+        "spe": 33
+      },
+      "ability": "iron_fist"
+    },
+    "mega_golisopod": {
+      "baseSpecies": "golisopod",
+      "ja": "メガグソクムシャ",
+      "en": "Mega Golisopod",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "base": {
+        "hp": 75,
+        "atk": 150,
+        "def": 175,
+        "spa": 70,
+        "spd": 120,
+        "spe": 40
+      },
+      "ability": "tough_claws"
+    },
+    "mega_drampa": {
+      "baseSpecies": "drampa",
+      "ja": "メガジジーロン",
+      "en": "Mega Drampa",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "normal",
+        "dragon"
+      ],
+      "base": {
+        "hp": 78,
+        "atk": 85,
+        "def": 110,
+        "spa": 160,
+        "spd": 116,
+        "spe": 36
+      },
+      "ability": "berserk"
+    },
+    "mega_falinks": {
+      "baseSpecies": "falinks",
+      "ja": "メガタイレーツ",
+      "en": "Mega Falinks",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "fighting"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 135,
+        "def": 135,
+        "spa": 70,
+        "spd": 65,
+        "spe": 100
+      },
+      "ability": "defiant"
+    },
+    "mega_scovillain": {
+      "baseSpecies": "scovillain",
+      "ja": "メガスコヴィラン",
+      "en": "Mega Scovillain",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "grass",
+        "fire"
+      ],
+      "base": {
+        "hp": 65,
+        "atk": 138,
+        "def": 85,
+        "spa": 138,
+        "spd": 85,
+        "spe": 75
+      },
+      "ability": "spicy_spray"
+    },
+    "mega_glimmora": {
+      "baseSpecies": "glimmora",
+      "ja": "メガキラフロル",
+      "en": "Mega Glimmora",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "rock",
+        "poison"
+      ],
+      "base": {
+        "hp": 83,
+        "atk": 90,
+        "def": 105,
+        "spa": 150,
+        "spd": 96,
+        "spe": 101
+      },
+      "ability": "adaptability"
+    },
+    "mega_tatsugiri": {
+      "baseSpecies": "tatsugiri",
+      "ja": "メガシャリタツ",
+      "en": "Mega Tatsugiri",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "base": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "ability": "special_order"
+    },
+    "mega_baxcalibur": {
+      "baseSpecies": "baxcalibur",
+      "ja": "メガセグレイブ",
+      "en": "Mega Baxcalibur",
+      "shortJa": "メガシンカ",
+      "shortEn": "Mega",
+      "types": [
+        "dragon",
+        "ice"
+      ],
+      "base": {
+        "hp": 115,
+        "atk": 175,
+        "def": 117,
+        "spa": 105,
+        "spd": 101,
+        "spe": 87
+      },
+      "ability": "thermal_exchange"
+    }
+  }
+}

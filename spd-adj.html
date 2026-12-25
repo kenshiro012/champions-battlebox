@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed Tiers | Champions BattleBox</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/page-speed.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CBB</div>
+      <div>
+        <span class="brand-title">Champions BattleBox</span>
+        <span class="brand-sub" data-i18n="app_sub">チャンピオンズ バトルボックス</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link" data-i18n="nav_home">ホーム</a>
+      <a href="pk-mng.html" class="nav-link" data-i18n="nav_box">ボックス＆構築</a>
+      <a href="dmg-blk.html" class="nav-link" data-i18n="nav_calc">ダメージ計算＆耐久調整</a>
+      <a href="spd-adj.html" class="nav-link active" data-i18n="nav_speed">すばやさ調整</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="lang-switch" type="button" class="lang-btn">JA → EN</button>
+    </div>
+  </header>
+
+  <main class="page-container workspace-grid-speed">
+    <!-- Left Sidebar: Battle Box Quick-Load (Stays on Left; Collapsible on Mobile) -->
+    <aside id="spd-box-aside" class="panel mobile-collapsible is-collapsed">
+      <div class="panel-header">
+        <h2 class="panel-title" data-i18n="speed_box_title">ボックスから読込</h2>
+      </div>
+      <button type="button" id="btn-spd-mobile-box" class="btn btn-sm mobile-box-toggle" data-i18n="mobile_toggle_box">ボックスを開く / 閉じる</button>
+      <div class="mobile-box-body">
+        <div class="field" style="margin-bottom:6px;">
+          <select id="spd-box-folder" aria-label="Filter by Box"></select>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <input type="search" id="spd-box-search" data-i18n-placeholder="search_box_placeholder" placeholder="ボックス内を検索..." />
+        </div>
+        <div id="spd-box-list" class="box-list compact-mode"></div>
+        <div id="spd-box-pagination" class="box-pagination" style="display:none;">
+          <button type="button" id="btn-spd-box-prev" class="btn btn-xs" data-i18n="box_prev">前へ</button>
+          <span id="spd-box-page-info" class="mono">1 / 1</span>
+          <button type="button" id="btn-spd-box-next" class="btn btn-xs" data-i18n="box_next">次へ</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Stack: Top = Adjusting Pokémon | Bottom = Benchmark Ladder -->
+    <div class="speed-main-stack">
+      <!-- Top Panel: Adjusting Pokémon (Compact Horizontal Layout) -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="speed_center_title">すばやさ詳細チューニング</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <div id="spd-types" class="type-list"></div>
+            <button type="button" id="btn-spd-copy-link" class="btn btn-xs" data-i18n="speed_copy_link">URLコピー</button>
+          </div>
+        </div>
+
+        <div class="speed-tuner-grid">
+          <!-- Tuner Left: Effective Speed Readout + Base Spread + Target Solver -->
+          <div class="speed-tuner-left">
+            <div class="speed-hero" style="margin-bottom:0;">
+              <div class="muted-note" data-i18n="speed_effective_label">実効すばやさ</div>
+              <div id="spd-effective" class="speed-hero-num mono">0</div>
+              <div class="muted-note">
+                <span data-i18n="speed_base_lv50">Lv.50 実数値</span>:
+                <strong id="spd-raw" class="mono">0</strong>
+              </div>
+              <div class="muted-note" style="margin-top:6px;">
+                <div style="font-size:11px;" data-i18n="label_base_spread">種族値 (H-A-B-C-D-S)</div>
+                <div id="spd-base-spread" class="base-stats-sm" style="margin-top:2px;">0-0-0-0-0-0</div>
+              </div>
+            </div>
+
+            <div class="sub-card" style="margin-bottom:0;">
+              <div class="sub-card-title" data-i18n="speed_target_title">目標ライン計算</div>
+              <div id="spd-target-output"></div>
+            </div>
+          </div>
+
+          <!-- Tuner Right: Species, Nature, Item, Ability, Stage, SP Slider, Field Toggles -->
+          <div class="speed-tuner-right">
+            <div class="speed-tuner-controls">
+              <div class="field">
+                <label for="spd-species-input" data-i18n="label_species">ポケモン (入力検索可)</label>
+                <div id="spd-species-picker"></div>
+                <div id="spd-mega-row"></div>
+              </div>
+              <div class="field">
+                <label data-i18n="label_nature">性格補正</label>
+                <div id="spd-nature-pills"></div>
+              </div>
+              <div class="field">
+                <label for="spd-stage" data-i18n="label_stage">ランク補正</label>
+                <select id="spd-stage">
+                <option value="6">+6</option>
+                <option value="5">+5</option>
+                <option value="4">+4</option>
+                <option value="3">+3</option>
+                <option value="2">+2</option>
+                <option value="1">+1</option>
+                <option value="0" selected>0</option>
+                <option value="-1">-1</option>
+                <option value="-2">-2</option>
+                <option value="-3">-3</option>
+                <option value="-4">-4</option>
+                <option value="-5">-5</option>
+                <option value="-6">-6</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="spd-item-input" data-i18n="label_item">持ち物 (入力検索可)</label>
+                <div id="spd-item-picker"></div>
+              </div>
+              <div class="field" style="grid-column:span 2;">
+                <label for="spd-ability">
+                  <span data-i18n="label_ability">特性</span><span id="spd-ability-lock" class="ability-locked-note"></span>
+                </label>
+                <select id="spd-ability"></select>
+              </div>
+            </div>
+
+            <div class="sub-card" style="margin-bottom:0;">
+              <div class="sub-card-title">
+                <span data-i18n="speed_sp_label">素早さポイント (0〜32)</span>
+                <div class="btn-row" style="gap:4px;">
+                  <button type="button" id="spd-quick-0" class="btn btn-xs">0</button>
+                  <button type="button" id="spd-quick-16" class="btn btn-xs">16</button>
+                  <button type="button" id="spd-quick-32" class="btn btn-xs">32</button>
+                </div>
+              </div>
+              <div class="speed-sp-inline">
+                <div style="display:grid;grid-template-columns:1fr 68px;gap:10px;align-items:center;">
+                  <input type="range" id="spd-rng" min="0" max="32" step="1" value="32" />
+                  <input type="text" inputmode="numeric" autocomplete="off" id="spd-num" class="stat-num-input" value="32" aria-label="Speed SP" />
+                </div>
+                <div class="toggle-grid">
+                  <label class="check-pill">
+                    <input type="checkbox" id="spd-tailwind" />
+                    <span data-i18n="speed_tailwind">おいかぜ (2倍)</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" id="spd-para" />
+                    <span data-i18n="speed_paralysis">まひ (0.5倍)</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" id="spd-tr" />
+                    <span data-i18n="speed_trick_room">トリックルーム (逆転)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Panel: Benchmark Ladder / Full-Roster Comparison & 0-32 SP Breakpoints -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="speed_right_title">すばやさ実数値ランキング (比較)</h2>
+        </div>
+
+        <div class="speed-tabs" role="tablist">
+          <button type="button" id="tab-spd-compare" class="speed-tab-btn active" data-i18n="speed_tab_compare">全ポケモン素早さ比較表</button>
+          <button type="button" id="tab-spd-steps" class="speed-tab-btn" data-i18n="speed_tab_steps">ポイント別(0〜32)ライン表</button>
+        </div>
+
+        <!-- View 1: Full-Roster Speed Comparison -->
+        <div id="spd-view-compare">
+          <div class="speed-filter-bar">
+            <input type="search" id="spd-table-filter" data-i18n-placeholder="speed_filter_placeholder" placeholder="比較対象を絞り込み (例: ガブ / メガ)..." />
+            <select id="spd-window" aria-label="Speed window">
+              <option value="20" selected data-i18n="speed_window_20">周辺 ±20</option>
+              <option value="50" data-i18n="speed_window_50">周辺 ±50</option>
+              <option value="all" data-i18n="speed_window_all">全体表示</option>
+            </select>
+          </div>
+          <div id="spd-search-banner" class="speed-search-banner" data-i18n="speed_search_all_hint">検索中は範囲制限なしで全候補を表示中</div>
+
+          <div class="speed-presets-grid">
+            <label class="check-pill"><input type="checkbox" id="pre-max-plus" checked /><span data-i18n="speed_preset_max_plus">最速 (+S 32)</span></label>
+            <label class="check-pill"><input type="checkbox" id="pre-max-neu" checked /><span data-i18n="speed_preset_max_neu">準速 (32)</span></label>
+            <label class="check-pill"><input type="checkbox" id="pre-zero" checked /><span data-i18n="speed_preset_zero">無振り (0)</span></label>
+            <label class="check-pill"><input type="checkbox" id="pre-min" /><span data-i18n="speed_preset_min">最遅 (-S 0)</span></label>
+            <label class="check-pill"><input type="checkbox" id="pre-scarf-plus" checked /><span data-i18n="speed_preset_scarf_plus">最速スカーフ</span></label>
+            <label class="check-pill"><input type="checkbox" id="pre-scarf-neu" /><span data-i18n="speed_preset_scarf_neu">準速スカーフ</span></label>
+            <label class="check-pill"><input type="checkbox" id="pre-boost2" /><span data-i18n="speed_preset_boost2">最速2倍(雨/晴/砂)</span></label>
+            <label class="check-pill"><input type="checkbox" id="spd-include-megas" checked /><span data-i18n="speed_include_megas">メガ含む</span></label>
+            <label class="check-pill"><input type="checkbox" id="spd-include-box" checked /><span data-i18n="speed_include_box">自分のボックスも一覧に表示</span></label>
+          </div>
+
+          <div class="speed-table-wrap">
+            <table class="speed-tier-table">
+              <thead>
+                <tr>
+                  <th data-i18n="speed_col_spd">実数値</th>
+                  <th data-i18n="speed_col_diff">差</th>
+                  <th data-i18n="speed_col_mons">該当ポケモン (クリックで目標設定)</th>
+                </tr>
+              </thead>
+              <tbody id="spd-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- View 2: 0-32 SP Breakpoint Reference Table -->
+        <div id="spd-view-steps" style="display:none;">
+          <p class="muted-note" data-i18n="speed_steps_hint" style="margin-bottom:8px;">行をクリックするとそのポイント(SP)を直接適用します。</p>
+          <div class="speed-table-wrap">
+            <table class="speed-tier-table">
+              <thead>
+                <tr>
+                  <th data-i18n="speed_step_sp">S pt</th>
+                  <th data-i18n="speed_step_raw">実数値</th>
+                  <th data-i18n="speed_step_eff">実効S</th>
+                  <th data-i18n="speed_step_outspeeds">新たに抜ける主な仮想敵 (最速/準速)</th>
+                </tr>
+              </thead>
+              <tbody id="spd-steps-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <h2 data-i18n="footer_about_title">ABOUT</h2>
+      <p data-i18n="footer_about_1">ポケモンの型の管理、ダメージ計算及び耐久調整、すばやさ調整が全てできる広告なしの対戦ツールサイトです。</p>
+      <p data-i18n="footer_about_2">当サイトは任天堂、株式会社ポケモン及び関係各社とは一切関係ありません。</p>
+      <p data-i18n="footer_about_3">ポケットモンスター・ポケモン・Pokémonは任天堂・クリーチャーズ・ゲームフリークの登録商標です。</p>
+      <p data-i18n="footer_credits">オープンデータ参照元: Pokémon Showdown (MIT License) / PokéAPI</p>
+    </div>
+  </footer>
+</body>
+</html>

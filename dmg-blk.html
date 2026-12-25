@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damage Calc &amp; Bulk | Champions BattleBox</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/page-calc.js"></script>
+</head>
+<body class="has-sticky-dock">
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CBB</div>
+      <div>
+        <span class="brand-title">Champions BattleBox</span>
+        <span class="brand-sub" data-i18n="app_sub">チャンピオンズ バトルボックス</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link" data-i18n="nav_home">ホーム</a>
+      <a href="pk-mng.html" class="nav-link" data-i18n="nav_box">ボックス＆構築</a>
+      <a href="dmg-blk.html" class="nav-link active" data-i18n="nav_calc">ダメージ計算＆耐久調整</a>
+      <a href="spd-adj.html" class="nav-link" data-i18n="nav_speed">すばやさ調整</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="lang-switch" type="button" class="lang-btn">JA → EN</button>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- 3-Column Core Workspace: Box (Left) - Attacker (Center) - Defender (Right) -->
+    <div class="workspace-grid-calc">
+      <!-- Left Column: Battle Box Quick-Load (Collapsible on Mobile) -->
+      <aside id="calc-box-aside" class="panel mobile-collapsible is-collapsed">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="calc_box_title">ボックスから読込</h2>
+        </div>
+        <button type="button" id="btn-calc-mobile-box" class="btn btn-sm mobile-box-toggle" data-i18n="mobile_toggle_box">ボックスを開く / 閉じる</button>
+        <div class="mobile-box-body">
+          <div class="field" style="margin-bottom:6px;">
+            <select id="calc-box-folder" aria-label="Filter by Box"></select>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <input type="search" id="calc-box-search" data-i18n-placeholder="search_box_placeholder" placeholder="ボックス内を検索..." />
+          </div>
+          <div id="calc-box-list" class="box-list compact-mode"></div>
+          <div id="calc-box-pagination" class="box-pagination" style="display:none;">
+            <button type="button" id="btn-calc-box-prev" class="btn btn-xs" data-i18n="box_prev">前へ</button>
+            <span id="calc-box-page-info" class="mono">1 / 1</span>
+            <button type="button" id="btn-calc-box-next" class="btn btn-xs" data-i18n="box_next">次へ</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Attacker (A & C stats only) -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" style="color:var(--stat-up);" data-i18n="calc_attacker">攻撃側 (Attacker)</h2>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div id="atk-types" class="type-list"></div>
+            <button type="button" id="atk-def-switch" class="btn btn-xs btn-cyan" data-i18n="calc_swap">⇅ 攻防入れ替え</button>
+            <button type="button" id="btn-save-atk" class="btn btn-xs" data-i18n="calc_save_atk">攻撃側を保存</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="atk-species-input" data-i18n="label_species">ポケモン (入力検索可)</label>
+            <div id="atk-species-picker"></div>
+            <div id="atk-mega-row"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="label_nature">性格補正</label>
+            <div id="atk-nature-pills"></div>
+          </div>
+          <div class="field">
+            <label for="atk-ability">
+              <span data-i18n="label_ability">特性</span><span id="atk-ability-lock" class="ability-locked-note"></span>
+            </label>
+            <select id="atk-ability"></select>
+          </div>
+          <div class="field">
+            <label for="atk-item-input" data-i18n="label_item">持ち物 (入力検索可)</label>
+            <div id="atk-item-picker"></div>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field" style="grid-column:span 2;">
+            <label for="calc-move-input">
+              <span data-i18n="label_move">わざ (覚える技のみ検索)</span><span id="calc-learnset-count" class="learnset-count"></span>
+            </label>
+            <div id="calc-move-picker"></div>
+          </div>
+          <div class="field">
+            <label for="calc-bp-override" data-i18n="label_power_override">威力</label>
+            <input type="text" inputmode="numeric" autocomplete="off" id="calc-bp-override" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="align-items:end;">
+          <div class="field">
+            <label for="atk-stage" data-i18n="label_stage">ランク補正</label>
+            <select id="atk-stage">
+              <option value="6">+6</option>
+              <option value="5">+5</option>
+              <option value="4">+4</option>
+              <option value="3">+3</option>
+              <option value="2">+2</option>
+              <option value="1">+1</option>
+              <option value="0" selected>0</option>
+              <option value="-1">-1</option>
+              <option value="-2">-2</option>
+              <option value="-3">-3</option>
+              <option value="-4">-4</option>
+              <option value="-5">-5</option>
+              <option value="-6">-6</option>
+            </select>
+          </div>
+          <label class="check-pill">
+            <input type="checkbox" id="atk-burn" />
+            <span data-i18n="calc_burn">やけど (物理0.5倍)</span>
+          </label>
+        </div>
+
+        <div class="sub-card">
+          <div class="base-stats-strip base-stats-lg">
+            <span class="base-stats-label" data-i18n="label_base_spread">種族値 (H-A-B-C-D-S)</span>
+            <span id="atk-base-spread" class="base-stats-values">0-0-0-0-0-0</span>
+          </div>
+          <div id="atk-stat-rows" class="stat-table"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Defender (H, B, D stats only) -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" style="color:var(--stat-down);" data-i18n="calc_defender">防御側 (Defender)</h2>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div id="def-types" class="type-list"></div>
+            <button type="button" id="btn-save-def" class="btn btn-xs" data-i18n="calc_save_def">防御側を保存</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="def-species-input" data-i18n="label_species">ポケモン (入力検索可)</label>
+            <div id="def-species-picker"></div>
+            <div id="def-mega-row"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="label_nature">性格補正</label>
+            <div id="def-nature-pills"></div>
+          </div>
+          <div class="field">
+            <label for="def-ability">
+              <span data-i18n="label_ability">特性</span><span id="def-ability-lock" class="ability-locked-note"></span>
+            </label>
+            <select id="def-ability"></select>
+          </div>
+          <div class="field">
+            <label for="def-item-input" data-i18n="label_item">持ち物 (入力検索可)</label>
+            <div id="def-item-picker"></div>
+          </div>
+          <div class="field">
+            <label for="def-stage" data-i18n="label_stage">ランク補正</label>
+            <select id="def-stage">
+              <option value="6">+6</option>
+              <option value="5">+5</option>
+              <option value="4">+4</option>
+              <option value="3">+3</option>
+              <option value="2">+2</option>
+              <option value="1">+1</option>
+              <option value="0" selected>0</option>
+              <option value="-1">-1</option>
+              <option value="-2">-2</option>
+              <option value="-3">-3</option>
+              <option value="-4">-4</option>
+              <option value="-5">-5</option>
+              <option value="-6">-6</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="base-stats-strip base-stats-lg">
+            <span class="base-stats-label" data-i18n="label_base_spread">種族値 (H-A-B-C-D-S)</span>
+            <span id="def-base-spread" class="base-stats-values">0-0-0-0-0-0</span>
+          </div>
+          <div class="sp-budget-header">
+            <span class="muted-note">
+              <span data-i18n="label_sp_remain">残りポイント</span> (H·B·D):
+              <strong class="mono" style="color:var(--accent);" id="def-sp-remain">0</strong> / 66
+            </span>
+          </div>
+          <div id="def-stat-rows" class="stat-table"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Field Conditions & Bulk Optimizer Row -->
+    <div class="calc-tools-row">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="calc_field_title">場の状態・ルール</h2>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="field-format" data-i18n="calc_format">バトル形式</label>
+            <select id="field-format">
+              <option value="single" data-i18n="fmt_single">シングル</option>
+              <option value="double" data-i18n="fmt_double">ダブル (範囲0.75倍)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="field-weather" data-i18n="calc_weather">天候</label>
+            <select id="field-weather">
+              <option value="none" data-i18n="w_none">なし</option>
+              <option value="sun" data-i18n="w_sun">にほんばれ</option>
+              <option value="rain" data-i18n="w_rain">あめ</option>
+              <option value="sand" data-i18n="w_sand">すなあらし</option>
+              <option value="snow" data-i18n="w_snow">ゆき</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="field-terrain" data-i18n="calc_terrain">フィールド</label>
+            <select id="field-terrain">
+              <option value="none" data-i18n="t_none">なし</option>
+              <option value="electric" data-i18n="t_electric">エレキ</option>
+              <option value="grassy" data-i18n="t_grassy">グラス</option>
+              <option value="psychic" data-i18n="t_psychic">サイコ</option>
+              <option value="misty" data-i18n="t_misty">ミスト</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-grid">
+          <label class="check-pill">
+            <input type="checkbox" id="field-reflect" />
+            <span data-i18n="calc_reflect">リフレクター</span>
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="field-light-screen" />
+            <span data-i18n="calc_light_screen">ひかりのかべ</span>
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="field-helping-hand" />
+            <span data-i18n="calc_helping_hand">てだすけ (1.5倍)</span>
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="field-crit" />
+            <span data-i18n="calc_crit">急所 (1.5倍)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="calc_bulk_title">耐久調整オプティマイザー</h2>
+        </div>
+        <p class="muted-note" data-i18n="calc_bulk_desc">防御側の残余ポイント内で最適なHP/防御/特防の配分を自動計算します。</p>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" id="btn-opt-survive-1" class="btn btn-sm btn-primary" data-i18n="calc_opt_survive_1">確定耐え (1発)</button>
+          <button type="button" id="btn-opt-survive-2" class="btn btn-sm btn-cyan" data-i18n="calc_opt_survive_2">確定2耐え (2発)</button>
+          <button type="button" id="btn-opt-mixed" class="btn btn-sm" data-i18n="calc_opt_mixed">総合耐久最大化 (H-B-D)</button>
+        </div>
+        <div id="bulk-opt-output"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Persistent Fixed Bottom Calculation Result Dock -->
+  <section id="calc-sticky-dock" class="calc-sticky-dock" aria-live="polite">
+    <div class="calc-dock-inner">
+      <div class="calc-dock-top">
+        <div id="dock-matchup" class="calc-dock-matchup"></div>
+        <div class="calc-dock-summary">
+          <div id="dmg-headline" class="dmg-headline mono">0 ~ 0 (0.0% ~ 0.0%)</div>
+          <span id="dmg-ko-badge" class="ko-badge ko-safe">-</span>
+          <button type="button" id="btn-toggle-rolls" class="btn btn-xs" data-i18n="calc_toggle_rolls">乱数表示</button>
+        </div>
+      </div>
+
+      <div class="calc-dock-bar-row">
+        <div class="hp-bar-outer" aria-label="Remaining HP range">
+          <div id="hp-bar-max-remain" class="hp-bar-max-remain" style="width:100%"></div>
+          <div id="hp-bar-min-remain" class="hp-bar-min-remain" style="width:100%"></div>
+        </div>
+        <div id="dmg-mods" class="mod-tags"></div>
+      </div>
+
+      <div id="dmg-rolls" class="calc-dock-rolls"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <h2 data-i18n="footer_about_title">ABOUT</h2>
+      <p data-i18n="footer_about_1">ポケモンの型の管理、ダメージ計算及び耐久調整、すばやさ調整が全てできる広告なしの対戦ツールサイトです。</p>
+      <p data-i18n="footer_about_2">当サイトは任天堂、株式会社ポケモン及び関係各社とは一切関係ありません。</p>
+      <p data-i18n="footer_about_3">ポケットモンスター・ポケモン・Pokémonは任天堂・クリーチャーズ・ゲームフリークの登録商標です。</p>
+      <p data-i18n="footer_credits">オープンデータ参照元: Pokémon Showdown (MIT License) / PokéAPI</p>
+    </div>
+  </footer>
+</body>
+</html>

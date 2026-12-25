@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battle Box &amp; Teams | Champions BattleBox</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/page-box.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CBB</div>
+      <div>
+        <span class="brand-title">Champions BattleBox</span>
+        <span class="brand-sub" data-i18n="app_sub">チャンピオンズ バトルボックス</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link" data-i18n="nav_home">ホーム</a>
+      <a href="pk-mng.html" class="nav-link active" data-i18n="nav_box">ボックス＆構築</a>
+      <a href="dmg-blk.html" class="nav-link" data-i18n="nav_calc">ダメージ計算＆耐久調整</a>
+      <a href="spd-adj.html" class="nav-link" data-i18n="nav_speed">すばやさ調整</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="lang-switch" type="button" class="lang-btn">JA → EN</button>
+    </div>
+  </header>
+
+  <main class="page-container workspace-grid">
+    <!-- Left Column: Scalable Multi-Box Battle Box -->
+    <aside class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title" data-i18n="box_col_title">バトルボックス</h2>
+        <button type="button" id="btn-new-set" class="btn btn-primary btn-sm" data-i18n="btn_new_set">+ 新規作成</button>
+      </div>
+
+      <!-- Box Folder Tabs (All / Box 1 / Box 2 / +) -->
+      <div id="box-tabs" class="box-tabs-bar"></div>
+      <div id="box-folder-tools" class="box-folder-tools" style="display:none;">
+        <span id="box-folder-count" class="mono"></span>
+        <div class="btn-row" style="gap:4px;">
+          <button type="button" id="btn-rename-box" class="btn btn-xs">✎</button>
+          <button type="button" id="btn-delete-box" class="btn btn-xs btn-danger">×</button>
+        </div>
+      </div>
+      <div id="box-rename-bar" class="box-folder-tools" style="display:none;">
+        <input type="text" id="box-rename-input" data-i18n-placeholder="box_rename_placeholder" placeholder="ボックス名..." style="padding:4px 7px;font-size:12px;" />
+        <button type="button" id="btn-rename-save" class="btn btn-xs btn-primary" data-i18n="box_rename_ok">決定</button>
+        <button type="button" id="btn-rename-cancel" class="btn btn-xs">×</button>
+      </div>
+
+      <div class="field" style="margin-bottom:8px;">
+        <input type="search" id="box-search" data-i18n-placeholder="search_box_placeholder" placeholder="ボックス内を検索..." />
+      </div>
+
+      <!-- Type Filter, Sort & Compact/Cards View Toggle -->
+      <div class="box-controls-row">
+        <select id="box-type-filter" aria-label="Filter by type"></select>
+        <select id="box-sort" aria-label="Sort sets">
+          <option value="newest" data-i18n="box_sort_newest">登録順</option>
+          <option value="name" data-i18n="box_sort_name">名前順</option>
+          <option value="ndex" data-i18n="box_sort_ndex">図鑑番号順</option>
+          <option value="speed" data-i18n="box_sort_speed">素早さ順</option>
+        </select>
+        <button type="button" id="btn-box-view-toggle" class="btn btn-xs" data-i18n="box_view_detail">詳細</button>
+      </div>
+
+      <div id="box-list" class="box-list compact-mode"></div>
+
+      <!-- Pagination -->
+      <div id="box-pagination" class="box-pagination" style="display:none;">
+        <button type="button" id="btn-box-prev" class="btn btn-xs" data-i18n="box_prev">前へ</button>
+        <span id="box-page-info" class="mono">1 / 1</span>
+        <button type="button" id="btn-box-next" class="btn btn-xs" data-i18n="box_next">次へ</button>
+      </div>
+
+
+    </aside>
+
+    <!-- Center Column: Stats & Point Tuning -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title" data-i18n="editor_col_title">ステータス＆ポイント調整</h2>
+        <div id="ed-types" class="type-list"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="ed-label" data-i18n="label_set_name">型名 / メモ</label>
+          <input type="text" id="ed-label" placeholder="e.g. AS Sweeper" />
+        </div>
+        <div class="field">
+          <label for="ed-species-input" data-i18n="label_species">ポケモン (入力検索可)</label>
+          <div id="ed-species-picker"></div>
+          <div id="ed-mega-row"></div>
+        </div>
+        <div class="field">
+          <label for="ed-nature" data-i18n="label_nature_box">性格 (実機参照用)</label>
+          <select id="ed-nature"></select>
+        </div>
+        <div class="field">
+          <label for="ed-ability">
+            <span data-i18n="label_ability">特性</span><span id="ed-ability-lock" class="ability-locked-note"></span>
+          </label>
+          <select id="ed-ability"></select>
+        </div>
+        <div class="field">
+          <label for="ed-item-input" data-i18n="label_item">持ち物 (入力検索可)</label>
+          <div id="ed-item-picker"></div>
+        </div>
+        <div class="field">
+          <label for="ed-box-folder" data-i18n="label_box_folder">保存先ボックス</label>
+          <select id="ed-box-folder"></select>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="base-stats-strip base-stats-lg">
+          <span class="base-stats-label" data-i18n="label_base_spread">種族値 (H-A-B-C-D-S)</span>
+          <span id="ed-base-spread" class="base-stats-values">0-0-0-0-0-0</span>
+        </div>
+        <div class="sp-budget-bar">
+          <div class="sp-budget-header">
+            <span>
+              <span data-i18n="label_sp_remain">残りポイント</span>:
+              <strong class="mono" style="color:var(--accent);" id="ed-sp-remain">66</strong> / 66
+              (<span class="mono" id="ed-sp-used">0</span>)
+            </span>
+            <button type="button" id="btn-reset-sp" class="btn btn-xs" data-i18n="btn_reset_sp">ポイントリセット</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="ed-sp-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="ed-stat-rows" class="stat-table"></div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-card-title">
+          <span><span data-i18n="label_moves_4">わざ構成 (4枠)</span><span id="ed-learnset-count" class="learnset-count"></span></span>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div id="ed-move-picker-0"></div>
+          <div id="ed-move-picker-1"></div>
+          <div id="ed-move-picker-2"></div>
+          <div id="ed-move-picker-3"></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="btn-save-set" class="btn btn-primary" data-i18n="btn_save">上書き保存</button>
+        <button type="button" id="btn-save-as-new" class="btn" data-i18n="btn_save_as_new">別名で保存</button>
+        <button type="button" id="btn-add-current-to-team" class="btn btn-cyan" data-i18n="team_add_current">現在の型をチームに追加</button>
+      </div>
+    </section>
+
+    <!-- Right Column: Team Builder & Defensive Coverage -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title" data-i18n="team_col_title">チーム編成＆タイプ補完</h2>
+        <button type="button" id="btn-new-team" class="btn btn-sm" data-i18n="team_new_btn">+ 新規チーム</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <select id="team-select"></select>
+        </div>
+        <div class="field" style="flex-direction:row;gap:6px;">
+          <input type="text" id="team-name-input" data-i18n-placeholder="team_name_placeholder" placeholder="チーム名" />
+          <button type="button" id="btn-delete-team" class="btn btn-sm btn-danger">×</button>
+        </div>
+      </div>
+
+      <div id="team-slots" class="team-slots"></div>
+
+      <div class="sub-card">
+        <div class="sub-card-title" data-i18n="team_coverage_title">チーム防御タイプ相性 (弱点 / 半減以下)</div>
+        <div id="team-coverage" class="coverage-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <h2 data-i18n="footer_about_title">ABOUT</h2>
+      <p data-i18n="footer_about_1">ポケモンの型の管理、ダメージ計算及び耐久調整、すばやさ調整が全てできる広告なしの対戦ツールサイトです。</p>
+      <p data-i18n="footer_about_2">当サイトは任天堂、株式会社ポケモン及び関係各社とは一切関係ありません。</p>
+      <p data-i18n="footer_about_3">ポケットモンスター・ポケモン・Pokémonは任天堂・クリーチャーズ・ゲームフリークの登録商標です。</p>
+      <p data-i18n="footer_credits">オープンデータ参照元: Pokémon Showdown (MIT License) / PokéAPI</p>
+    </div>
+  </footer>
+</body>
+</html>

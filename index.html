@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBB | Champions BattleBox</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/page-home.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">CBB</div>
+      <div>
+        <span class="brand-title">Champions BattleBox</span>
+        <span class="brand-sub" data-i18n="app_sub">チャンピオンズ バトルボックス</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link active" data-i18n="nav_home">ホーム</a>
+      <a href="pk-mng.html" class="nav-link" data-i18n="nav_box">ボックス＆構築</a>
+      <a href="dmg-blk.html" class="nav-link" data-i18n="nav_calc">ダメージ計算＆耐久調整</a>
+      <a href="spd-adj.html" class="nav-link" data-i18n="nav_speed">すばやさ調整</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="lang-switch" type="button" class="lang-btn">JA → EN</button>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-box">
+      <h1 data-i18n="home_hero_title">オールインワンのポケモンチャンピオンズ対戦ツール</h1>
+      <p data-i18n="home_hero_desc">広告ゼロ・ストレスフリー。レギュレーションM-D全ポケモン＆全85メガシンカ・能力ポイント(最大32 / 合計66)に完全対応し、型管理・パーティ構築・ダメージ計算・耐久調整・すばやさ調整をシームレスに連携します。</p>
+      <div class="spec-pills">
+        <span class="spec-pill" data-i18n="home_spec_lv">Lv.50 固定 (個体値入力不要)</span>
+        <span class="spec-pill" data-i18n="home_spec_sp">能力ポイント 0〜32 / 合計66</span>
+        <span class="spec-pill" data-i18n="home_spec_reg">レギュレーション M-D 全対応</span>
+        <span class="spec-pill" data-i18n="home_spec_bilingual">日本語 / English 切替対応</span>
+      </div>
+    </section>
+
+    <section class="tool-cards">
+      <a href="pk-mng.html" class="tool-card">
+        <div>
+          <h2 data-i18n="home_card_box_title">ボックス管理＆チーム構築</h2>
+          <p data-i18n="home_card_box_desc">カスタム調整を保存・管理し、最大6体のチーム編成とタイプアイコン付き相性補完を一目で確認できます。</p>
+        </div>
+        <span class="btn btn-primary btn-sm" style="align-self:flex-start;" data-i18n="home_open_btn">ツールを開く →</span>
+      </a>
+
+      <a href="dmg-blk.html" class="tool-card">
+        <div>
+          <h2 data-i18n="home_card_calc_title">ダメージ計算＆耐久調整</h2>
+          <p data-i18n="home_card_calc_desc">保存した型を1クリックで読込。16通りの乱数・確定数表示に加え、攻撃を耐える最小耐久配分を自動探索します。</p>
+        </div>
+        <span class="btn btn-primary btn-sm" style="align-self:flex-start;" data-i18n="home_open_btn">ツールを開く →</span>
+      </a>
+
+      <a href="spd-adj.html" class="tool-card">
+        <div>
+          <h2 data-i18n="home_card_speed_title">すばやさ調整</h2>
+          <p data-i18n="home_card_speed_desc">スカーフ・おいかぜ・まひ・トリックルーム込みの実効すばやさを計算し、仮想敵を抜く最小ポイントを算出します。</p>
+        </div>
+        <span class="btn btn-primary btn-sm" style="align-self:flex-start;" data-i18n="home_open_btn">ツールを開く →</span>
+      </a>
+    </section>
+
+    <section class="home-stats">
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="home_metric_sets">保存済みの型 (Battle Box)</div>
+        <div class="metric-value mono" id="metric-sets">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="home_metric_teams">保存済みのチーム</div>
+        <div class="metric-value mono" id="metric-teams">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="home_metric_species">レギュM-D 収録フォルム数</div>
+        <div class="metric-value mono" id="metric-species">0</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <h2 data-i18n="footer_about_title">ABOUT</h2>
+      <p data-i18n="footer_about_1">ポケモンの型の管理、ダメージ計算及び耐久調整、すばやさ調整が全てできる広告なしの対戦ツールサイトです。</p>
+      <p data-i18n="footer_about_2">当サイトは任天堂、株式会社ポケモン及び関係各社とは一切関係ありません。</p>
+      <p data-i18n="footer_about_3">ポケットモンスター・ポケモン・Pokémonは任天堂・クリーチャーズ・ゲームフリークの登録商標です。</p>
+      <p data-i18n="footer_credits">オープンデータ参照元: Pokémon Showdown (MIT License) / PokéAPI</p>
+    </div>
+  </footer>
+</body>
+</html>
